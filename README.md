@@ -1,39 +1,91 @@
-# Phishing URL Awareness Checker
+# 🎣 Phishing URL Awareness Checker
 
-## Overview
+<div align="center">
 
-Phishing uses deceptive messages and links to trick people into sharing private information. This beginner Python command-line project checks URL text for six visible warning signs and prints a cautious explanation. It never opens a link or contacts a website.
+[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/) ![100% Python](https://img.shields.io/badge/Code-100%25%20Python-yellow?style=for-the-badge&logo=python&logoColor=3776AB)
 
-## Features
+[![No Dependencies](https://img.shields.io/badge/Dependencies-None-success?style=for-the-badge)](requirements.txt) [![License](https://img.shields.io/badge/License-MIT-blue?style=for-the-badge)](LICENSE)
 
-- Detects an `@` symbol in the URL
-- Flags unusually long URLs (over 100 characters)
-- Flags IP-address hostnames
-- Flags hostnames with five or more dot-separated parts
-- Flags punycode-style hostnames containing `xn--`
-- Flags the HTTP scheme
-- Lets you inspect multiple sample URLs in one run; type `q` to quit
-- Handles malformed URL text without stopping unexpectedly
-- Shows a **REVIEW CAREFULLY** summary when warning signs are found
+**A text-only URL awareness tool that highlights suspicious patterns and promotes careful review.**
 
-## Requirements
+</div>
 
-Python 3.10 or later. No extra packages are needed.
+> [!IMPORTANT]
+> This educational tool does **not** open URLs or prove that a website is safe or malicious. HTTPS does not guarantee trust. No warning signs found means *proceed with extra caution*, not that a URL is safe.
 
-## Run in VS Code
+```mermaid
+flowchart LR
+    A(["🌐 Enter URL"])
+    B["🧹 Clean & Parse"]
+    C{"🔍 Inspect Signals"}
+    D["🚩 Report Findings"]
+    E["🛡️ Review Carefully"]
 
-1. Open this folder in VS Code.
+    A --> B --> C
+    C --> D --> E
+
+    style A fill:#172554,stroke:#60a5fa,color:#fff
+    style B fill:#1e3a5f,stroke:#38bdf8,color:#fff
+    style C fill:#422006,stroke:#fbbf24,color:#fff
+    style D fill:#450a0a,stroke:#fb7185,color:#fff
+    style E fill:#14532d,stroke:#4ade80,color:#fff
+```
+
+## ✨ What It Checks
+
+<table>
+<tr>
+<td align="center">@</td>
+<td><strong>Deceptive symbol</strong><br/>Flags <code>@</code> characters that may obscure the real destination.</td>
+</tr>
+<tr>
+<td align="center">📏</td>
+<td><strong>Unusually long URLs</strong><br/>Flags URLs longer than 100 characters.</td>
+</tr>
+<tr>
+<td align="center">🔢</td>
+<td><strong>IP address hosts</strong><br/>Flags hostnames that use an IP address instead of a familiar domain.</td>
+</tr>
+<tr>
+<td align="center">🧩</td>
+<td><strong>Complex hostnames</strong><br/>Flags hostnames with five or more dot-separated segments.</td>
+</tr>
+<tr>
+<td align="center">🌐</td>
+<td><strong>Punycode-style hosts</strong><br/>Flags hostnames containing <code>xn--</code>.</td>
+</tr>
+<tr>
+<td align="center">🔓</td>
+<td><strong>Plain HTTP</strong><br/>Flags URLs using <code>http://</code> and reminds that HTTPS alone does not prove trust.</td>
+</tr>
+</table>
+
+## 🚀 Quick Start
+
+### Requirements
+
+- Python 3.10 or later
+- No third-party packages
+
+### Run in VS Code
+
+1. Open this repository folder.
 2. Open **Terminal → New Terminal**.
-3. Run:
+3. Run the checker:
 
-   ```powershell
-   python phishing_checker.py
-   ```
+```powershell
+python phishing_checker.py
+```
 
-   On macOS or Linux, use `python3 phishing_checker.py`.
-4. Enter a sample URL. Type `q` when you are finished.
+On macOS or Linux:
 
-## Example
+```bash
+python3 phishing_checker.py
+```
+
+Enter one or more URLs at the prompt. Type `q`, `quit`, or `exit` to finish.
+
+## 🖥️ Example
 
 ```text
 EWB Phishing URL Awareness Checker
@@ -49,39 +101,76 @@ REVIEW CAREFULLY: 2 warning sign(s) found.
 Never enter passwords from unexpected links.
 ```
 
-## Testing
+## 🧪 Testing
 
-Run the automated test suite from this folder:
+Run the automated unit tests:
 
 ```powershell
 python -m unittest discover -s tests -v
 ```
 
-The tests cover the five workbook samples, malformed input, empty input, long
-URLs, and the warning-summary logic. You can also use the manual cases in
-[tests/test_samples.md](tests/test_samples.md) to practice the interactive
-program.
+The suite checks empty input, malformed URLs, IP addresses, HTTP links, long URLs, complex hostnames, Punycode-style names, and warning-summary behavior.
 
-## Screenshots
+Practice with the workbook cases in [`tests/test_samples.md`](tests/test_samples.md).
 
-After running the program and recording your five sample results, save your own screenshots in the `screenshots` folder using these names:
+## 🔄 How It Works
 
-- `sample_run.png` — terminal showing the command, sample input, and output
-- `test_results.png` — your completed test table or the five terminal runs
+```mermaid
+sequenceDiagram
+    actor User
+    participant CLI
+    participant Checker
 
-## Improvements
+    User->>CLI: Paste URL
+    CLI->>Checker: inspect_url(text)
+    Checker->>Checker: Parse hostname
+    Checker->>Checker: Apply awareness rules
+    Checker-->>CLI: Warning findings
+    CLI-->>User: Review summary
+```
 
-1. **Repeat and quit:** the program accepts several URLs in one run and exits when you type `q`, `quit`, or `exit`.
-2. **Safer input handling and clearer feedback:** malformed input produces a message instead of a traceback, and detected warning signs receive a review summary.
+The entry point is [`phishing_checker.py`](phishing_checker.py). It imports Python's standard-library `ipaddress` and `urllib.parse` modules, evaluates text with `inspect_url()`, then summarizes warning findings with `has_warnings()`.
 
-## Limitations
+## ⚠️ Limitations
 
-This is an educational tool. It only reads URL text. It does not visit URLs, scan for malware, check a reputation service, or prove that a URL is safe. **No listed warning signs found does NOT mean a URL is safe.** HTTPS also does not prove a site is honest.
+This is an educational awareness tool. It only reads URL text and:
 
-## Ethical Use
+- Does not visit websites
+- Does not scan for malware
+- Does not consult reputation services
+- Does not verify domain ownership
+- Cannot prove that a URL is safe
 
-Use the sample strings provided with this project. Do not enter passwords, collect credentials, open suspicious links, or use the project to deceive anyone or probe websites.
+## 🛡️ Ethical Use
 
-## Author
+Use the project with the sample strings provided or with URLs you are authorized to inspect.
 
-Add your name and course or batch here before publishing.
+- Never enter passwords or collect credentials
+- Do not open suspicious links
+- Do not use this project to deceive anyone or probe websites
+
+## 📂 Project Structure
+
+```text
+.
+├── phishing_checker.py       # CLI entry point and URL inspection rules
+├── requirements.txt          # Standard-library-only project note
+├── tests/
+│   ├── test_phishing_checker.py
+│   └── test_samples.md
+├── Project_Submission_Report_Vicky_Gupta.pdf
+├── LICENSE
+└── README.md
+```
+
+## 📄 License
+
+MIT — see [`LICENSE`](LICENSE).
+
+<div align="center">
+
+**Stay curious. Check carefully. Never trust links at first glance.**
+
+[![Back to Top](https://img.shields.io/badge/↑-Back_to_Top-blue?style=flat-square)](#-phishing-url-awareness-checker)
+
+</div>
